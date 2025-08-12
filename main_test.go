@@ -77,7 +77,7 @@ func TestGORM(t *testing.T) {
 
 	fmt.Printf("%+v\n", updatePayload)
 
-	if *updatePayload.Type == beforeHookString {
+	if updatePayload.Type != nil && *updatePayload.Type == beforeHookString {
 		t.Errorf("Failed, wrong column is updated in before hook")
 		return
 	}
